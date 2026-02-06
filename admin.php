@@ -4,17 +4,17 @@
 $user=$_GET['user'];
 $pass=$_GET['pass'];
 
-	$con=mysql_connect('localhost','root','');
+	$con=mysqli_connect('localhost','root','');
 
-mysql_select_db('orphanage',$con);
+mysqli_select_db('orphanage',$con);
 
 
 
 	//$query1="SELECT * FROM admin WHERE name='$user' AND pass='$pass'";
 
-	$reterive_admin=mysql_query("Select * from admin where user='$user' and pass='$pass'");
+	$reterive_admin=mysqli_query("Select * from admin where user='$user' and pass='$pass'");
 		
-		if(mysql_num_rows($reterive_admin)==0)  // if record not found so number of rows will be zero
+		if(mysqli_num_rows($reterive_admin)==0)  // if record not found so number of rows will be zero
 		{
 			
 			echo "<script>window.alert('Invalid password');</script>";

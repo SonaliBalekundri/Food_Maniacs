@@ -1,10 +1,8 @@
 <?php
-$con =mysql_connect('localhost','root','');
+$con =mysqli_connect('localhost','root','');
 if(!$con) { 
-	die("Cannot connect." . mysql_error());
+	die("Cannot connect." . mysqli_error());
 }
-$dbselect = mysql_select_db('orphanage');
-if(!$dbselect) { 
-	die("Cannot select database " . mysql_error());
-}
+mysqli_select_db($con,'orphanage') or die("Cannot select database". mysqli_error());
+
 ?>

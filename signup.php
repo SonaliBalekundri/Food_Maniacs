@@ -14,8 +14,8 @@ if($pass!=$rpass)
 }
 
 $emailcheck="select * from signup where email='$email' ";
-$ec=mysql_query($emailcheck);
-if(mysql_num_rows($ec)>0)
+$ec=mysqli_query($emailcheck);
+if(mysqli_num_rows($ec)>0)
 {
 	echo "<script language='javascript'>alert('Email id already registered')</script>";
 	echo "<script language='javascript'>window.location='login.html'</script>";
@@ -26,7 +26,7 @@ if(mysql_num_rows($ec)>0)
 
 	$query="insert into signup values('$id','$pass','$rpass','$email')";
 
-	mysql_query($query);
+	mysqli_query($query);
 	echo "<script language='javascript'>window.location='donate.html'</script>";
 
 ?>
